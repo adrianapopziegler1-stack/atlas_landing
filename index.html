@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="amber" data-density="spacious" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas Ops Gen — Autonomous freight operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ===========================================================
+       Atlas Ops Gen — landing page styles
+       Modern industrial-SaaS: monochrome ink on warm off-white,
+       single oklch accent. No gradients, borders over shadows.
+       =========================================================== */
+
+    :root {
+      --f-sans: "Inter Tight", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+      --paper:   #FAFAF7;
+      --paper-2: #F2F1EC;
+      --paper-3: #E8E6DF;
+      --ink:   #0E0E0C;
+      --ink-2: #2A2A26;
+      --ink-3: #555550;
+      --ink-4: #8C8C85;
+      --line:      #1A1A18;
+      --line-soft:   rgba(14, 14, 12, 0.12);
+      --line-softer: rgba(14, 14, 12, 0.06);
+
+      --accent:      oklch(0.62 0.16 55);
+      --accent-ink:  #0E0E0C;
+      --accent-soft: oklch(0.62 0.16 55 / 0.10);
+
+      --ok:    oklch(0.62 0.12 155);
+      --warn:  oklch(0.72 0.16 75);
+      --alert: oklch(0.58 0.20 28);
+
+      --section-y: 140px;
+      --container: 1280px;
+      --gutter: 32px;
+      --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    [data-accent="amber"]  { --accent: oklch(0.62 0.16 55);  --accent-soft: oklch(0.62 0.16 55  / 0.10); }
+    [data-accent="rust"]   { --accent: oklch(0.55 0.17 35);  --accent-soft: oklch(0.55 0.17 35  / 0.10); }
+    [data-accent="indigo"] { --accent: oklch(0.50 0.16 270); --accent-soft: oklch(0.50 0.16 270 / 0.10); --accent-ink: #FAFAF7; }
+    [data-accent="moss"]   { --accent: oklch(0.50 0.10 145); --accent-soft: oklch(0.50 0.10 145 / 0.10); --accent-ink: #FAFAF7; }
+    [data-accent="ink"]    { --accent: #0E0E0C; --accent-soft: rgba(14,14,12,0.08); --accent-ink: #FAFAF7; }
+
+    [data-density="compact"]  { --section-y: 96px; }
+    [data-density="spacious"] { --section-y: 140px; }
+
+    [data-theme="dark"] {
+      --paper:   #0C0D0B;
+      --paper-2: #131412;
+      --paper-3: #1B1C19;
+      --ink:   #F2F1EC;
+      --ink-2: #D6D4CC;
+      --ink-3: #A6A49C;
+      --ink-4: #6B6A63;
+      --line:      #F2F1EC;
+      --line-soft:   rgba(242, 241, 236, 0.14);
+      --line-softer: rgba(242, 241, 236, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: var(--f-sans);
+      background: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      font-feature-settings: "ss01", "cv11";
+      letter-spacing: -0.01em;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    /* ---------- Layout ---------- */
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+    .section { padding: var(--section-y) 0; position: relative; }
+    .section + .section { border-top: 1px solid var(--line-soft); }
+
+    .eyebrow {
+      font-family: var(--f-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 18px; height: 1px;
+      background: var(--ink-3);
+    }
+    .eyebrow.no-rule::before { display: none; }
+
+    .h-display {
+      font-family: var(--f-sans);
+      font-weight: 600;
+      font-size: clamp(48px, 7.4vw, 104px);
+      line-height: 0.96;
+      letter-spacing: -0.035em;
+      margin: 0;
+      text-wrap: balance;
+    }
+    .h-display em { font-style: normal; color: var(--ink-3); }
+
+    .h-section {
+      font-family: var(--f-sans);
+      font-weight: 600;
+      font-size: clamp(32px, 4vw, 56px);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      margin: 0;
+      text-wrap: balance;
+    }
+
+    .lede {
+      font-size: clamp(17px, 1.3vw, 20px);
+      line-height: 1.5;
+      color: var(--ink-2);
+      max-width: 56ch;
+      margin: 0;
+      text-wrap: pretty;
+    }
+    .mono { font-family: var(--f-mono); }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 22px;
+      font-weight: 500;
+      font-size: 15px;
+      line-height: 1;
+      border: 1px solid var(--line);
+      background: var(--ink);
+      color: var(--paper);
+      cursor: pointer;
+      transition: transform 0.18s var(--ease), background 0.18s var(--ease), color 0.18s var(--ease);
+      border-radius: 0;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .btn .arrow { display: inline-block; transition: transform 0.2s var(--ease); }
+    .btn:hover .arrow { transform: translateX(3px); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line-soft);
+    }
+    .btn-ghost:hover { background: transparent; color: var(--ink); border-color: var(--ink); transform: translateY(-1px); }
+
+    /* ---------- Nav ---------- */
+    .nav {
+      position: sticky; top: 0; z-index: 40;
+      background: color-mix(in oklab, var(--paper) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 0;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-weight: 600; font-size: 17px; letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 28px; height: 28px;
+      background: var(--ink);
+      color: var(--paper);
+      display: grid; place-items: center;
+      font-family: var(--f-mono); font-size: 13px; font-weight: 600;
+      position: relative;
+    }
+    .brand-mark::after {
+      content: "";
+      position: absolute; inset: 4px;
+      border: 1px solid var(--paper);
+      pointer-events: none;
+    }
+    .nav-links {
+      display: flex; gap: 32px; align-items: center;
+      font-size: 14px; color: var(--ink-2);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta { display: flex; gap: 12px; align-items: center; }
+    .nav-cta .btn { padding: 10px 16px; font-size: 13px; }
+    @media (max-width: 860px) { .nav-links { display: none; } }
+
+    /* ---------- Hero ---------- */
+    .hero { padding-top: 80px; padding-bottom: 40px; position: relative; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 64px;
+      align-items: end;
+    }
+    @media (max-width: 1040px) { .hero-grid { grid-template-columns: 1fr; gap: 48px; } }
+
+    .hero-cta { display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
+    .hero-headline-stack > * + * { margin-top: 28px; }
+
+    /* Statement variant */
+    .hero[data-variant="statement"] .hero-grid { grid-template-columns: 1fr; }
+    .hero[data-variant="statement"] .h-display { font-size: clamp(64px, 11vw, 180px); }
+    .hero[data-variant="statement"] .console-wrap { display: none; }
+
+    /* ---------- Console ---------- */
+    .console-wrap {
+      position: relative;
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      font-family: var(--f-mono);
+      font-size: 12px;
+      color: var(--ink-2);
+      min-height: 540px;
+      display: flex; flex-direction: column;
+    }
+    .console-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line-soft);
+      background: var(--paper);
+    }
+    .console-bar-left { display: flex; align-items: center; gap: 14px; }
+    .console-tabs { display: flex; gap: 0; }
+    .console-tab {
+      padding: 6px 12px;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      border-right: 1px solid var(--line-soft);
+    }
+    .console-tab:first-child { border-left: 1px solid var(--line-soft); }
+    .console-tab.active { color: var(--ink); background: var(--paper-2); }
+    .console-status {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; color: var(--ink-3);
+    }
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--ok);
+      animation: pulse 2s var(--ease) infinite;
+    }
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 color-mix(in oklab, var(--ok) 50%, transparent); }
+      70%  { box-shadow: 0 0 0 8px transparent; }
+      100% { box-shadow: 0 0 0 0 transparent; }
+    }
+    .console-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      flex: 1;
+    }
+    @media (max-width: 720px) { .console-body { grid-template-columns: 1fr; } }
+    .shipment-list { border-right: 1px solid var(--line-soft); }
+    .shipment-row {
+      display: grid;
+      grid-template-columns: 64px 1fr 92px 84px;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line-softer);
+      align-items: center;
+      position: relative;
+      transition: background 0.2s var(--ease);
+    }
+    .shipment-row:hover { background: var(--paper-3); }
+    .shipment-row .id    { color: var(--ink-3); font-size: 11px; }
+    .shipment-row .route { color: var(--ink); font-size: 12px; }
+    .shipment-row .route span { color: var(--ink-3); margin: 0 6px; }
+    .shipment-row .eta  { color: var(--ink-2); font-size: 11px; }
+    .shipment-row .stat {
+      font-size: 10px; padding: 3px 7px;
+      border: 1px solid var(--line-soft);
+      text-align: center;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--ink-2);
+      justify-self: end;
+    }
+    .shipment-row .stat.ok    { color: var(--ok);    border-color: color-mix(in oklab, var(--ok)    50%, transparent); }
+    .shipment-row .stat.warn  { color: var(--warn);  border-color: color-mix(in oklab, var(--warn)  50%, transparent); }
+    .shipment-row .stat.alert { color: var(--alert); border-color: color-mix(in oklab, var(--alert) 50%, transparent); }
+    .shipment-row.flash::before {
+      content: "";
+      position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+      background: var(--accent);
+      animation: flash 1.6s var(--ease) forwards;
+    }
+    @keyframes flash {
+      0%   { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    .activity { display: flex; flex-direction: column; background: var(--paper); }
+    .activity-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line-soft);
+      font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--ink-3);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .activity-list { flex: 1; overflow: hidden; position: relative; }
+    .activity-item {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line-softer);
+      font-size: 11.5px;
+      color: var(--ink-2);
+      line-height: 1.5;
+      animation: slideIn 0.5s var(--ease);
+    }
+    .activity-item .time  { color: var(--ink-4); margin-right: 10px; }
+    .activity-item .agent { color: var(--accent); font-weight: 500; }
+    .activity-item .ref   { color: var(--ink); }
+    .activity-item.ghost  { opacity: 0.45; }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .console-footer {
+      padding: 10px 14px;
+      border-top: 1px solid var(--line-soft);
+      background: var(--paper);
+      display: flex; justify-content: space-between;
+      font-size: 11px; color: var(--ink-3);
+    }
+    .console-footer .live { color: var(--ink); display: inline-flex; gap: 6px; align-items: center; }
+
+    /* ---------- Section header ---------- */
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 64px;
+      align-items: end;
+      margin-bottom: 64px;
+    }
+    @media (max-width: 900px) { .section-head { grid-template-columns: 1fr; gap: 24px; } }
+    .section-head .lede { justify-self: end; max-width: 44ch; }
+    @media (max-width: 900px) { .section-head .lede { justify-self: start; } }
+
+    /* ---------- Problem ---------- */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line-soft);
+    }
+    @media (max-width: 900px) { .problem-grid { grid-template-columns: 1fr; } }
+
+    .problem-card {
+      padding: 36px 32px 32px;
+      border-right: 1px solid var(--line-soft);
+      border-bottom: 1px solid var(--line-soft);
+      display: flex; flex-direction: column; gap: 18px;
+      background: var(--paper);
+      position: relative;
+    }
+    .problem-card .num {
+      font-family: var(--f-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--ink-3);
+      text-transform: uppercase;
+    }
+    .problem-headline {
+      font-size: 24px; font-weight: 600;
+      letter-spacing: -0.02em; line-height: 1.15;
+      margin: 0; text-wrap: balance;
+    }
+    .problem-body {
+      font-size: 14.5px; line-height: 1.55;
+      color: var(--ink-2); margin: 0;
+    }
+    .problem-want {
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 14px 0;
+      border-top: 1px solid var(--line-softer);
+      border-bottom: 1px solid var(--line-softer);
+      font-size: 13.5px; color: var(--ink); line-height: 1.5;
+    }
+    .problem-want .want-label {
+      font-family: var(--f-mono);
+      font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--ink-3);
+    }
+    .problem-leak { margin-top: auto; padding-top: 8px; }
+    .problem-leak .leak-val {
+      font-size: 30px; font-weight: 600;
+      letter-spacing: -0.02em; color: var(--accent);
+      font-variant-numeric: tabular-nums; line-height: 1;
+    }
+    .problem-leak .leak-label {
+      margin-top: 8px;
+      font-family: var(--f-mono);
+      font-size: 11px; color: var(--ink-3);
+      letter-spacing: 0.04em; text-transform: uppercase;
+    }
+
+    /* ---------- Agents (3-column card grid) ---------- */
+    .agents-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line-soft);
+    }
+    @media (max-width: 900px) { .agents-grid { grid-template-columns: 1fr; } }
+
+    .agent-card {
+      border-right: 1px solid var(--line-soft);
+      border-bottom: 1px solid var(--line-soft);
+      display: flex; flex-direction: column;
+      background: var(--paper);
+    }
+    .agent-card-top {
+      flex: 1;
+      padding: 36px 32px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .agent-card .num {
+      font-family: var(--f-mono);
+      font-size: 11px; letter-spacing: 0.06em;
+      color: var(--ink-3); text-transform: uppercase;
+    }
+    .agent-name {
+      font-size: clamp(22px, 2.5vw, 32px);
+      font-weight: 600; letter-spacing: -0.025em;
+      line-height: 1.05; margin: 0;
+    }
+    .agent-tagline {
+      font-family: var(--f-mono);
+      font-size: 11px; color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+    .agent-body {
+      font-size: 14.5px; line-height: 1.55;
+      color: var(--ink-2); margin: 0;
+    }
+
+    /* Runs timeline (inside card-top) */
+    .agent-card .agent-runs {
+      margin-top: auto;
+      padding-top: 18px;
+      display: flex; flex-direction: column;
+      background: transparent;
+    }
+    .agent-runs-head {
+      font-family: var(--f-mono);
+      font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--ink-3); margin-bottom: 14px;
+    }
+    .agent-runs ol {
+      list-style: none; padding: 0; margin: 0;
+      display: flex; flex-direction: column;
+      position: relative;
+    }
+    .agent-runs ol::before {
+      content: "";
+      position: absolute;
+      left: 32px; top: 10px; bottom: 10px;
+      width: 1px; background: var(--line-soft);
+    }
+    .agent-runs li {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 14px;
+      padding: 8px 0;
+      align-items: baseline;
+      position: relative;
+    }
+    .agent-runs li .ts {
+      font-family: var(--f-mono);
+      font-size: 10px; color: var(--ink-3);
+      letter-spacing: 0.02em;
+      position: relative; padding-left: 14px;
+    }
+    .agent-runs li .ts::before {
+      content: "";
+      position: absolute; left: 14px; top: 50%;
+      transform: translateY(-50%);
+      width: 5px; height: 5px;
+      background: var(--paper-2);
+      border: 1px solid var(--ink-3);
+      border-radius: 50%; z-index: 1;
+    }
+    .agent-runs li:first-child .ts::before,
+    .agent-runs li:last-child  .ts::before {
+      background: var(--accent); border-color: var(--accent);
+    }
+    .agent-runs li .rt { font-size: 13px; line-height: 1.5; color: var(--ink); }
+
+    /* Money table (bottom of card) */
+    .agent-card .agent-money {
+      padding: 22px 32px 28px;
+      border-top: 1px solid var(--line-soft);
+    }
+    .agent-money-head {
+      font-family: var(--f-mono);
+      font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--ink-3); margin-bottom: 12px;
+    }
+    .agent-money ul {
+      list-style: none; padding: 0; margin: 0;
+      display: flex; flex-direction: column;
+      font-size: 13px;
+    }
+    .agent-money li {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line-softer);
+      color: var(--ink-2);
+    }
+    .agent-money li:last-child { border-bottom: 0; }
+    .agent-money li .v {
+      font-family: var(--f-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--ink); font-size: 13px;
+    }
+    .agent-money li.total {
+      margin-top: 4px;
+      border-top: 1px solid var(--line);
+      border-bottom: 0; padding-top: 12px;
+    }
+    .agent-money li.total span:first-child {
+      font-family: var(--f-mono);
+      font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--ink);
+    }
+    .agent-money li.total .v {
+      font-family: var(--f-sans);
+      font-size: 20px; font-weight: 600;
+      letter-spacing: -0.015em; color: var(--accent);
+    }
+
+    /* ---------- Metrics ---------- */
+    .metrics {
+      background: var(--ink); color: var(--paper);
+      padding: 96px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    [data-theme="dark"] .metrics { background: var(--paper-2); color: var(--ink); }
+    .metrics-head { margin-bottom: 56px; }
+    .metrics-head .h-section { color: var(--paper); max-width: 28ch; }
+    [data-theme="dark"] .metrics-head .h-section { color: var(--ink); }
+    .metrics-head .eyebrow { color: color-mix(in oklab, var(--paper) 60%, transparent); }
+    .metrics-head .eyebrow::before { background: color-mix(in oklab, var(--paper) 60%, transparent); }
+    [data-theme="dark"] .metrics-head .eyebrow { color: var(--ink-3); }
+    [data-theme="dark"] .metrics-head .eyebrow::before { background: var(--ink-3); }
+
+    .metrics .container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+    @media (max-width: 900px) { .metrics .container { grid-template-columns: repeat(2, 1fr); } }
+    .metric {
+      padding: 28px 24px;
+      border-right: 1px solid color-mix(in oklab, var(--paper) 14%, transparent);
+    }
+    [data-theme="dark"] .metric { border-right-color: var(--line-soft); }
+    .metric:last-child { border-right: 0; }
+    @media (max-width: 900px) {
+      .metric:nth-child(2n) { border-right: 0; }
+      .metric:nth-child(n+3) { border-top: 1px solid color-mix(in oklab, var(--paper) 14%, transparent); padding-top: 28px; }
+    }
+    .metric .val {
+      font-size: clamp(48px, 6vw, 84px);
+      font-weight: 600; letter-spacing: -0.04em;
+      line-height: 1; margin: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .metric .val .unit {
+      font-size: 0.45em;
+      color: color-mix(in oklab, var(--paper) 55%, transparent);
+      margin-left: 6px; letter-spacing: 0;
+    }
+    [data-theme="dark"] .metric .val .unit { color: var(--ink-3); }
+    .metric .label {
+      margin-top: 16px;
+      font-family: var(--f-mono); font-size: 12px;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: color-mix(in oklab, var(--paper) 60%, transparent);
+    }
+    [data-theme="dark"] .metric .label { color: var(--ink-3); }
+    .metric .note {
+      margin-top: 8px; font-size: 12px;
+      color: color-mix(in oklab, var(--paper) 50%, transparent);
+    }
+    [data-theme="dark"] .metric .note { color: var(--ink-4); }
+
+    /* ---------- Security ---------- */
+    .security {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: 0;
+      border-top: 1px solid var(--line);
+    }
+    @media (max-width: 900px) { .security { grid-template-columns: 1fr; } }
+    .security-copy {
+      padding: 56px 48px 56px 0;
+      border-right: 1px solid var(--line-soft);
+    }
+    @media (max-width: 900px) { .security-copy { padding: 36px 0; border-right: 0; border-bottom: 1px solid var(--line-soft); } }
+    .security-list {
+      padding: 0 0 0 48px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    }
+    @media (max-width: 900px) { .security-list { padding: 24px 0 0; grid-template-columns: 1fr; } }
+    .sec-item {
+      padding: 24px 24px 24px 0;
+      border-bottom: 1px solid var(--line-softer);
+    }
+    .sec-item:nth-child(odd) { padding-right: 24px; border-right: 1px solid var(--line-softer); }
+    @media (max-width: 900px) { .sec-item { padding: 18px 0; border-right: 0 !important; } }
+    .sec-item .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--f-mono); font-size: 11px;
+      color: var(--ink-3); letter-spacing: 0.06em; text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .sec-item .badge::before { content: ""; width: 6px; height: 6px; background: var(--accent); }
+    .sec-item h4 { font-size: 16px; margin: 0 0 6px; font-weight: 600; letter-spacing: -0.015em; }
+    .sec-item p  { font-size: 13.5px; color: var(--ink-2); margin: 0; line-height: 1.5; }
+
+    /* ---------- CTA ---------- */
+    .cta-band {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 96px 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 48px; align-items: center;
+    }
+    @media (max-width: 900px) { .cta-band { grid-template-columns: 1fr; gap: 32px; padding: 64px 0; } }
+    .cta-band h2 {
+      font-size: clamp(40px, 6vw, 76px);
+      font-weight: 600; letter-spacing: -0.035em;
+      line-height: 0.98; margin: 0; text-wrap: balance;
+    }
+    .cta-form { display: flex; flex-direction: column; gap: 14px; }
+    .cta-form .row {
+      display: flex; border: 1px solid var(--line);
+      background: var(--paper);
+    }
+    .cta-form input {
+      flex: 1; border: 0; outline: 0;
+      padding: 16px 18px; font: inherit; font-size: 15px;
+      color: var(--ink); background: transparent;
+    }
+    .cta-form input::placeholder { color: var(--ink-4); }
+    .cta-form .btn { border-radius: 0; padding: 0 22px; }
+    .cta-form .hint {
+      font-family: var(--f-mono); font-size: 11px; color: var(--ink-3);
+      display: flex; gap: 14px; align-items: center;
+    }
+    .cta-success {
+      font-family: var(--f-mono); font-size: 12px;
+      border: 1px solid var(--accent); padding: 14px 16px;
+      color: var(--ink); background: var(--accent-soft);
+      display: flex; gap: 10px; align-items: center;
+    }
+    .cta-success::before { content: ""; width: 8px; height: 8px; background: var(--accent); flex: none; }
+
+    /* ---------- Footer ---------- */
+    .foot {
+      padding: 48px 0 32px; font-size: 13px; color: var(--ink-3);
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) repeat(3, 1fr);
+      gap: 32px;
+    }
+    @media (max-width: 900px) { .foot { grid-template-columns: 1fr 1fr; } }
+    .foot h5 {
+      font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--ink); margin: 0 0 14px; font-weight: 500;
+    }
+    .foot ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+    .foot ul a:hover { color: var(--ink); }
+    .foot-base {
+      border-top: 1px solid var(--line-soft); padding: 18px 0 24px;
+      display: flex; justify-content: space-between;
+      font-family: var(--f-mono); font-size: 11px; color: var(--ink-3);
+      flex-wrap: wrap; gap: 12px;
+    }
+
+    /* ---------- Misc ---------- */
+    .subtle-grid {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: linear-gradient(to right, var(--line-softer) 1px, transparent 1px);
+      background-size: calc(100% / 12) 100%;
+      opacity: 0.5;
+      mask-image: linear-gradient(to bottom, transparent, black 25%, black 75%, transparent);
+      -webkit-mask-image: linear-gradient(to bottom, transparent, black 25%, black 75%, transparent);
+    }
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin></script>
+
+  <script type="text/babel">
+    /* ===================================================
+       CONSOLE MOCK — live ops stream
+       =================================================== */
+    const SHIPMENTS_INIT = [
+      { id: "AOG-48201", route: ["Bucharest",   "Berlin"],  mode: "FTL",       eta: "Apr 28", status: "ok",    note: "On schedule"      },
+      { id: "AOG-48199", route: ["Hamburg",     "Milan"],   mode: "LTL",       eta: "Apr 30", status: "warn",  note: "Border delay"     },
+      { id: "AOG-48196", route: ["Frankfurt",   "Vienna"],  mode: "Express",   eta: "Apr 26", status: "ok",    note: "Out for delivery" },
+      { id: "AOG-48192", route: ["Cluj-Napoca", "Munich"],  mode: "FTL",       eta: "Apr 27", status: "alert", note: "Re-routed"        },
+      { id: "AOG-48188", route: ["Rotterdam",   "Warsaw"],  mode: "Dedicated", eta: "May 02", status: "ok",    note: "Departed"         },
+      { id: "AOG-48185", route: ["Antwerp",     "Prague"],  mode: "LTL",       eta: "May 04", status: "ok",    note: "Loaded"           },
+      { id: "AOG-48181", route: ["Timişoara", "Paris"],mode: "Express",   eta: "May 06", status: "warn",  note: "ETA shift"        },
+    ];
+
+    const ACTIVITY_SCRIPT = [
+      { t: "09:42:18", a: "ROUTING",   ref: "AOG-48192", text: "Re-routed via A1 — saves 3h 12m vs. original plan."          },
+      { t: "09:42:04", a: "DOCS",      ref: "AOG-48196", text: "CMR auto-filled and sent to driver."                         },
+      { t: "09:41:51", a: "CARRIER",   ref: "AOG-48199", text: "Driver swap confirmed at Brenner — ETA updated."             },
+      { t: "09:41:33", a: "DISPATCH",  ref: "AOG-48188", text: "Dedicated lane assigned · truck #RO-7720."              },
+      { t: "09:41:09", a: "QUOTING",   ref: "RFQ-2204",  text: "Quote generated from email thread — 4 lanes, FTL+LTL."      },
+      { t: "09:40:48", a: "TRACKING",  ref: "AOG-48185", text: "Trailer ATLU-7720344 loaded at Antwerp depot."               },
+      { t: "09:40:22", a: "EXCEPTION", ref: "AOG-48181", text: "Driver hours-of-service capped. Reassigning leg."            },
+      { t: "09:39:55", a: "ROUTING",   ref: "AOG-48201", text: "On-time probability 94%. No action needed."             },
+    ];
+
+    function ConsoleMock() {
+      const [shipments, setShipments] = React.useState(SHIPMENTS_INIT);
+      const [activity,  setActivity]  = React.useState(ACTIVITY_SCRIPT.slice(0, 5));
+      const [flashId,   setFlashId]   = React.useState(null);
+      const [tick,      setTick]      = React.useState(0);
+
+      React.useEffect(() => {
+        const id = setInterval(() => setTick(t => t + 1), 2400);
+        return () => clearInterval(id);
+      }, []);
+
+      React.useEffect(() => {
+        if (tick === 0) return;
+        const next   = ACTIVITY_SCRIPT[tick % ACTIVITY_SCRIPT.length];
+        setActivity(prev => [next, ...prev].slice(0, 5));
+        const target = SHIPMENTS_INIT[tick % SHIPMENTS_INIT.length].id;
+        setFlashId(target);
+        if (tick % 3 === 0) {
+          setShipments(rows => rows.map(r => {
+            if (r.id !== target) return r;
+            const ns = r.status === "ok" ? "warn" : "ok";
+            return { ...r, status: ns, note: ns === "ok" ? "Resolved" : "Updated" };
+          }));
+        }
+        const to = setTimeout(() => setFlashId(null), 1500);
+        return () => clearTimeout(to);
+      }, [tick]);
+
+      return (
+        <div className="console-wrap" role="img" aria-label="Live road-freight operations console">
+          <div className="console-bar">
+            <div className="console-bar-left">
+              <div className="brand-mark" style={{ width: 22, height: 22, fontSize: 10 }}>A</div>
+              <div className="console-tabs">
+                <div className="console-tab active">Operations</div>
+                <div className="console-tab">Quoting</div>
+                <div className="console-tab">Dispatch</div>
+                <div className="console-tab">Billing</div>
+              </div>
+            </div>
+            <div className="console-status">
+              <span className="dot"></span>
+              <span>Atlas agents &middot; 14 live</span>
+            </div>
+          </div>
+
+          <div className="console-body">
+            <div className="shipment-list">
+              {shipments.map(s => (
+                <div key={s.id} className={"shipment-row" + (flashId === s.id ? " flash" : "")}>
+                  <div className="id">{s.id}</div>
+                  <div className="route">
+                    {s.route[0]}<span>&rarr;</span>{s.route[1]}
+                    <div style={{ color: "var(--ink-4)", fontSize: 10, marginTop: 2 }}>
+                      {s.mode} &middot; ETA {s.eta} &middot; {s.note}
+                    </div>
+                  </div>
+                  <div className="eta">{s.mode}</div>
+                  <div className={"stat " + s.status}>
+                    {s.status === "ok" ? "On track" : s.status === "warn" ? "Watch" : "Action"}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="activity">
+              <div className="activity-head">
+                <span>Agent activity</span>
+                <span style={{ color: "var(--ink-4)" }}>auto</span>
+              </div>
+              <div className="activity-list">
+                {activity.map((it, i) => (
+                  <div
+                    key={it.t + "-" + i + "-" + tick}
+                    className={"activity-item" + (i >= 3 ? " ghost" : "")}
+                  >
+                    <span className="time">{it.t}</span>
+                    <span className="agent">{it.a}</span>{" "}
+                    <span className="ref">{it.ref}</span>
+                    <div style={{ marginTop: 4, color: "var(--ink-2)" }}>{it.text}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="console-footer">
+            <span className="live">
+              <span className="dot" style={{ background: "var(--accent)" }}></span>
+              live &middot; synced 2s ago
+            </span>
+            <span>v 0.18.4 &middot; eu-central</span>
+          </div>
+        </div>
+      );
+    }
+
+    /* ===================================================
+       NAV
+       =================================================== */
+    function Nav() {
+      return (
+        <nav className="nav">
+          <div className="container nav-inner">
+            <a href="#" className="brand">
+              <span className="brand-mark">A</span>
+              <span>Atlas Ops Gen</span>
+            </a>
+            <div className="nav-links">
+              <a href="#problem">Problem</a>
+              <a href="#agents">Agents</a>
+              <a href="#results">Results</a>
+            </div>
+            <div className="nav-cta">
+              <a href="#" className="btn-ghost btn" style={{ display: "inline-flex" }}>Sign in</a>
+              <a href="#waitlist" className="btn">Join the waitlist <span className="arrow">&rarr;</span></a>
+            </div>
+          </div>
+        </nav>
+      );
+    }
+
+    /* ===================================================
+       HERO
+       =================================================== */
+    function Hero() {
+      const head = "Freight ops that update";
+      const tail = "themselves.";
+      return (
+        <header className="hero section" data-variant="console">
+          <div className="subtle-grid"></div>
+          <div className="container">
+            <div className="hero-grid">
+              <div className="hero-headline-stack">
+                <div className="eyebrow">Atlas Ops Gen &mdash; autonomous freight desk</div>
+                <h1 className="h-display">
+                  {head} <em>{tail}</em>
+                </h1>
+                <p className="lede">
+                  The AI operations layer for road transport companies, freight forwarders
+                  and brokers. FTL, LTL, Express, Dedicated &mdash; Atlas reads every email,
+                  portal and tracking feed, then handles the next step before your team has to.
+                </p>
+                <div className="hero-cta">
+                  <a href="#waitlist" className="btn">Join the waitlist <span className="arrow">&rarr;</span></a>
+                </div>
+              </div>
+              <div>
+                <ConsoleMock />
+              </div>
+            </div>
+          </div>
+        </header>
+      );
+    }
+
+    /* ===================================================
+       PROBLEM
+       =================================================== */
+    function Problem() {
+      const roles = [
+        {
+          n: "01", role: "Dispatcher",
+          headline: "6–8 hours, every day, on WhatsApp.",
+          body: "Sending instructions, answering “where is my shipment?” calls, resending missed messages, resolving conflicts.",
+          want: "Drivers get clear instructions once. Customers see live tracking. The day shrinks from 8 hours to 2.",
+          leak: "€2,100 / month", leakLabel: "in lost dispatcher time",
+        },
+        {
+          n: "02", role: "Sales Manager",
+          headline: "Losing deals to faster competitors.",
+          body: "A customer asks for a quote at 14:00. Your team replies in 24 hours. The competitor replies in two. Guess who wins.",
+          want: "A priced reply in five minutes — and the deals you used to lose on speed alone.",
+          leak: "€12,350 / month", leakLabel: "in deals walked out the door",
+        },
+        {
+          n: "03", role: "Owner / CEO",
+          headline: "Customer acquisition is referrals and luck.",
+          body: "Sales hunts prospects manually. There is no pipeline you can point at. Growth is whatever the inbox happens to bring.",
+          want: "50+ qualified leads a week, delivered. Systematic growth, not hope.",
+          leak: "€40,000+ / month", leakLabel: "in revenue you should be capturing",
+        },
+      ];
+
+      return (
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <div className="eyebrow">The problem</div>
+              <h2 className="h-section" style={{ marginTop: 18 }}>
+                Three roles.<br />Three quiet leaks.
+              </h2>
+            </div>
+            <p className="lede">
+              Transport companies, forwarders and brokers are losing &euro;50&ndash;150k a year
+              to the way they dispatch, quote and find customers. Every one of these has a fix.
+            </p>
+          </div>
+
+          <div className="problem-grid">
+            {roles.map(r => (
+              <article className="problem-card" key={r.n}>
+                <div className="num">{r.n} / 03 &mdash; {r.role}</div>
+                <h3 className="problem-headline">{r.headline}</h3>
+                <p className="problem-body">{r.body}</p>
+                <div className="problem-want">
+                  <span className="want-label">What you want</span>
+                  <span>{r.want}</span>
+                </div>
+                <div className="problem-leak">
+                  <div className="leak-val">{r.leak}</div>
+                  <div className="leak-label">{r.leakLabel}</div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    /* ===================================================
+       AGENTS
+       =================================================== */
+    function AgentBlock({ n, name, tagline, body, runs, money, total }) {
+      return (
+        <article className="agent-card">
+          <div className="agent-card-top">
+            <div className="num">{n} / 03 &mdash; Agent</div>
+            <h3 className="agent-name">{name}</h3>
+            <div className="agent-tagline">{tagline}</div>
+            <p className="agent-body">{body}</p>
+            <div className="agent-runs">
+              <div className="agent-runs-head">How it runs</div>
+              <ol>
+                {runs.map((r, i) => (
+                  <li key={i}>
+                    <span className="ts">{r.ts}</span>
+                    <span className="rt">{r.text}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+          <div className="agent-money">
+            <div className="agent-money-head">Your money</div>
+            <ul>
+              {money.map((m, i) => (
+                <li key={i}>
+                  <span>{m.l}</span>
+                  <span className="v">{m.v}</span>
+                </li>
+              ))}
+              <li className="total">
+                <span>Total</span>
+                <span className="v">{total}</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+      );
+    }
+
+    function Agents() {
+      return (
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <div className="eyebrow">The solution &mdash; three agents</div>
+              <h2 className="h-section" style={{ marginTop: 18 }}>
+                Atlas Updates,<br />Quotation, and Leads.
+              </h2>
+            </div>
+            <p className="lede">
+              Each agent solves one specific problem. Deploy individually or run them together
+              as a complete operations layer for your desk. They work on the tools your team
+              already uses.
+            </p>
+          </div>
+
+          <div className="agents-grid">
+            <AgentBlock
+              n="01"
+              name="Atlas Updates"
+              tagline="DISPATCHER TIME → PROFIT"
+              body="Real-time dispatch instructions over Telegram. Drivers confirm receipt. Customers see live tracking. The phone stops ringing."
+              runs={[
+                { ts: "09:00", text: "Dispatcher creates the shipment in Atlas." },
+                { ts: "09:01", text: "Driver gets Telegram: “Pickup Cluj warehouse · Temp 4°C”" },
+                { ts: "09:15", text: "Driver confirms: “Got it.”" },
+                { ts: "09:30", text: "Customer gets tracking link: “On the way · ETA 13:45.”" },
+                { ts: "13:40", text: "Customer: “Driver here. Unloading.”" },
+                { ts: "14:15", text: "Customer: “Delivered. Photo attached.”" },
+              ]}
+              money={[
+                { l: "Dispatcher time",       v: "€2,100 / mo" },
+                { l: "Customer support",      v: "€1,500 / mo" },
+                { l: "SLA penalties avoided", v: "€2,800 / mo" },
+              ]}
+              total="€6,400 / mo"
+            />
+            <AgentBlock
+              n="02"
+              name="Atlas Quotation"
+              tagline="SPEED → WINS → REVENUE"
+              body="Instant, accurate quotes from a forwarded RFQ. Five minutes instead of twenty-four hours. The deals you were losing on speed start landing."
+              runs={[
+                { ts: "14:00", text: "Customer emails: “Quote: 15t, Budapest → Vienna, temp control, next day.”" },
+                { ts: "14:05", text: "Atlas analyses carrier capacity, distance, requirements, live tariffs." },
+                { ts: "14:06", text: "Quote sent: “€480 + tax · arrives 10:00 tomorrow.”" },
+                { ts: "—",    text: "Competitor replies the next afternoon. Too late." },
+              ]}
+              money={[
+                { l: "Sales time saved",       v: "€1,500 / mo" },
+                { l: "Deals won (+5% uplift)", v: "€2,800 / mo" },
+                { l: "Margin (+3%)",           v: "€2,250 / mo" },
+              ]}
+              total="€6,550 / mo"
+            />
+            <AgentBlock
+              n="03"
+              name="Atlas Leads"
+              tagline="CUSTOMERS → REVENUE → GROWTH"
+              body="50–100+ qualified shippers a week, found and pre-scored on budget, frequency and current provider. Personalised outreach, drafted ready to send."
+              runs={[
+                { ts: "Mon",  text: "Atlas finds 80 manufacturers in your region." },
+                { ts: "—",    text: "Qualifies on budget (€10k+/mo), shipment frequency, current provider." },
+                { ts: "Tue",  text: "Sales reviews — 45 are a fit." },
+                { ts: "Wed",  text: "Each gets a personalised email referencing their stack." },
+                { ts: "W1",   text: "6 replies · 3 calls scheduled." },
+                { ts: "W2",   text: "2 new customers · €4,000 annual value each." },
+              ]}
+              money={[
+                { l: "New customer revenue", v: "€8,000 / mo" },
+                { l: "Sales efficiency",     v: "€1,500 / mo" },
+                { l: "Customer LTV (5y)",    v: "€40k each"   },
+              ]}
+              total="€9,500 / mo"
+            />
+          </div>
+        </div>
+      );
+    }
+
+    /* ===================================================
+       METRICS
+       =================================================== */
+    function Metrics() {
+      const data = [
+        { v: "€22,450", u: "/mo",  l: "Average per-desk recovery", n: "Updates + Quotation + Leads, combined"  },
+        { v: "5",          u: "min",  l: "Median quote turnaround",    n: "RFQ inbox → priced reply"           },
+        { v: "75",         u: "%",    l: "Dispatcher time returned",   n: "8h day → 2h supervisory window"     },
+        { v: "50+",        u: "/wk",  l: "Qualified shippers found",   n: "Pre-scored, drafted, ready to send"      },
+      ];
+      return (
+        <section className="metrics" id="results">
+          <div className="container metrics-head">
+            <div className="eyebrow" style={{ color: "color-mix(in oklab, var(--paper) 60%, transparent)" }}>
+              The results
+            </div>
+            <h2 className="h-section" style={{ marginTop: 12 }}>
+              What a typical desk recovers<br />in the first 90 days.
+            </h2>
+          </div>
+          <div className="container">
+            {data.map((m, i) => (
+              <div className="metric" key={i}>
+                <p className="val">{m.v}<span className="unit">{m.u}</span></p>
+                <div className="label">{m.l}</div>
+                <div className="note">{m.n}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    }
+
+    /* ===================================================
+       SECURITY
+       =================================================== */
+    function Security() {
+      const items = [
+        { b: "GDPR-first",         h: "Built for EU shipper data",         p: "EU data residency by default. Standard DPAs, signed sub-processor list, right-to-erasure honoured at the row level." },
+        { b: "AES-256 / TLS 1.3",  h: "Encrypted in transit and at rest",  p: "All shipment data, attachments and emails encrypted; per-tenant key isolation available on Enterprise." },
+        { b: "Audit log",          h: "Every agent action, recorded",      p: "Full append-only log of what each agent read, decided and wrote — exportable to your SIEM." },
+        { b: "RBAC + SSO",         h: "Your IdP, your rules",              p: "SAML SSO with Google Workspace, Microsoft 365 and Okta. Granular roles down to single-shipment scope." },
+        { b: "EU hosting",         h: "Romania-built, EU-hosted",          p: "Servers in Frankfurt and Bucharest. Your data never leaves the EU without your written sign-off." },
+        { b: "Read-only by default",h: "Agents ask before they act",       p: "Each agent runs in supervised mode out of the box. You promote actions to autonomous one-by-one, on your timeline." },
+      ];
+      return (
+        <div className="container">
+          <div className="security">
+            <div className="security-copy">
+              <div className="eyebrow">Security &amp; compliance</div>
+              <h2 className="h-section" style={{ marginTop: 18 }}>
+                Trustworthy<br />by construction.
+              </h2>
+              <p className="lede" style={{ marginTop: 18 }}>
+                Logistics data is contractual data &mdash; CMRs, customer pricing, driver contacts.
+                Atlas treats it like the regulated, sensitive material it is, with controls built
+                for European procurement reviews.
+              </p>
+              <div style={{ marginTop: 28 }}>
+                <a href="#" className="btn-ghost btn">Read the security overview <span className="arrow">&rarr;</span></a>
+              </div>
+            </div>
+            <div className="security-list">
+              {items.map((it, i) => (
+                <div className="sec-item" key={i}>
+                  <div className="badge">{it.b}</div>
+                  <h4>{it.h}</h4>
+                  <p>{it.p}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    /* ===================================================
+       CTA
+       =================================================== */
+    function CTA() {
+      const [email,     setEmail]     = React.useState("");
+      const [submitted, setSubmitted] = React.useState(false);
+
+      const onSubmit = e => {
+        e.preventDefault();
+        if (!email.includes("@")) return;
+        setSubmitted(true);
+      };
+
+      return (
+        <div className="container" id="waitlist">
+          <div className="cta-band">
+            <div>
+              <div className="eyebrow">Early access &middot; 2026</div>
+              <h2 style={{ marginTop: 18 }}>
+                Stop typing<br />updates. Start<br />running freight.
+              </h2>
+            </div>
+            <div>
+              {!submitted ? (
+                <form className="cta-form" onSubmit={onSubmit}>
+                  <div className="row">
+                    <input
+                      type="email"
+                      placeholder="you@yourcompany.com"
+                      value={email}
+                      onChange={e => setEmail(e.target.value)}
+                      required
+                    />
+                    <button className="btn" type="submit">
+                      Join the waitlist <span className="arrow">&rarr;</span>
+                    </button>
+                  </div>
+                  <div className="hint">
+                    <span>&mdash; No demo required. We ship your sandbox in 48h.</span>
+                  </div>
+                </form>
+              ) : (
+                <div className="cta-success">
+                  You&rsquo;re on the list. We&rsquo;ll reach out within one business day with a sandbox link and onboarding walkthrough.
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    /* ===================================================
+       FOOTER
+       =================================================== */
+    function Footer() {
+      return (
+        <div className="container">
+          <div className="foot">
+            <div>
+              <div className="brand" style={{ marginBottom: 16 }}>
+                <span className="brand-mark">A</span>
+                <span>Atlas Ops Gen</span>
+              </div>
+              <p style={{ margin: 0, maxWidth: "36ch", lineHeight: 1.5 }}>
+                Autonomous operations for transport companies, freight forwarders and brokers.
+                Built with pride in Romania.
+              </p>
+            </div>
+            <div>
+              <h5>Agents</h5>
+              <ul>
+                <li><a href="#agents">Atlas Updates</a></li>
+                <li><a href="#agents">Atlas Quotation</a></li>
+                <li><a href="#agents">Atlas Leads</a></li>
+              </ul>
+            </div>
+            <div>
+              <h5>Company</h5>
+              <ul>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Contact</a></li>
+              </ul>
+            </div>
+            <div>
+              <h5>Resources</h5>
+              <ul>
+                <li><a href="#security">Security</a></li>
+                <li><a href="#">Documentation</a></li>
+                <li><a href="#">Status</a></li>
+              </ul>
+            </div>
+          </div>
+          <div className="foot-base">
+            <div>&copy; 2026 Atlas Ops Gen.</div>
+            <div>GDPR &middot; EU-hosted &middot; Built with pride in Romania</div>
+            <div>RO</div>
+          </div>
+        </div>
+      );
+    }
+
+    /* ===================================================
+       APP ROOT
+       =================================================== */
+    function App() {
+      return (
+        <>
+          <Nav />
+          <main>
+            <Hero />
+            <section className="section" id="problem">
+              <Problem />
+            </section>
+            <section className="section" id="agents">
+              <Agents />
+            </section>
+            <Metrics />
+            <section className="section" id="security">
+              <Security />
+            </section>
+            <section>
+              <CTA />
+            </section>
+          </main>
+          <footer>
+            <Footer />
+          </footer>
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
